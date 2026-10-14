@@ -1,7 +1,8 @@
 # SDR 팀 프로젝트
 
 Zynq와 AD9361 기반 보드를 활용해 SDR 수신 시스템을 개발하는 팀 프로젝트입니다.
-현재는 저장소의 초기 구조를 준비하는 단계이며, 보드 구동과 기능 구현은 아직 검증하지 않았습니다.
+FPGA 프로젝트, 보드 설정 소스와 PC 수신 코드를 준비하고 있습니다.
+전체 수신 경로의 보드 동작은 아직 검증하지 않았습니다.
 
 ## 프로젝트 구성
 
@@ -11,7 +12,9 @@ Zynq와 AD9361 기반 보드를 활용해 SDR 수신 시스템을 개발하는 �
 | `sw/` | 보드 PS 펌웨어와 PC 수신, 복조 프로그램 |
 | `docs/` | 시스템 구성, 데이터 인터페이스, 보드 구동 절차, 시험 결과 |
 
-보드 PS 코드와 PC 프로그램이 추가되면 `sw/firmware/`와 `sw/host/`로 구분합니다.
+보드 PS 코드는 `sw/board/`, PC 프로그램은 `sw/host/`, 환경 확인 도구는 `sw/tools/`에 둡니다.
+기존 Vivado 프로젝트는 `vivado_project/sdr/`, PlutoSky 보드 소스는 `vivado_project/plutosky7020/`에 둡니다.
+폴더 배치, ADI HDL 준비와 로컬 백업 위치는 [저장소 관리 구조](docs/repository-layout.md)를 참고합니다.
 
 기능 초안과 초기 목표 스펙은 [SDR 기능 정의서](docs/requirements.md)에 정리합니다.
 
@@ -34,8 +37,9 @@ git clone https://github.com/eroun99/SDR.git
 cd SDR
 ```
 
-현재는 실행 가능한 FPGA 프로젝트나 프로그램이 없습니다.
-기본 프로젝트를 추가할 때 해당 폴더에 빌드, 실행 방법을 함께 기록합니다.
+각 파트의 소스와 사용 방법은 [`vivado_project/README.md`](vivado_project/README.md),
+[`sw/README.md`](sw/README.md), [`docs/bringup.md`](docs/bringup.md)를 참고합니다.
+소스가 존재하는 것과 보드에서 검증한 결과는 구분해서 기록합니다.
 파일 참조에는 가능한 한 상대경로를 사용하고, 팀원이 새로 내려받은 환경에서도 빌드되는지 확인합니다.
 
 ## 협업 방법

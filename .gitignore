@@ -35,8 +35,16 @@ Thumbs.db
 Desktop.ini
 .DS_Store
 
-# Duplicate local clone of this repository
-/SDR/
+# Local backups, captures, and exported artifacts
+/tmp/
+/outputs/
+
+# ADI HDL is an independent checkout; see docs/repository-layout.md
+/vivado_project/hdl/
+
+# Local build-tool binaries and generated board projects
+/sw/tools/bin/
+/vivado_project/plutosky7020/build/
 
 # Vitis/Eclipse workspace caches and local session state
 .metadata/
@@ -51,3 +59,7 @@ IDE.log
 
 # Do not blanket-ignore .xpr, .bd, .xci, .srcs or .gen.
 # Inspect source dependencies before excluding additional project files.
+
+# SDR captures: large I/Q recordings are stored outside Git (see docs/interface.md)
+captures/
+*.cs16
