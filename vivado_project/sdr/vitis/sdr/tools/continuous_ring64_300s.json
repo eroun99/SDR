@@ -1,0 +1,27 @@
+{
+  "payload_bytes": 21113339904,
+  "blocks": 80541,
+  "sessions": 1,
+  "elapsed_seconds": 206.25026480000815,
+  "payload_MBps": 102.36757719788956,
+  "receive_elapsed_seconds": 206.1820585000096,
+  "receive_MBps": 102.40016960544129,
+  "target_MBps": 102.4,
+  "failed": false,
+  "message": "Receiver stopped; data connection closed",
+  "continuity_evidence": "software ordinals and board faults; no FPGA sample timestamp",
+  "capture_sessions": [
+    {
+      "pc_session": 1,
+      "intentional_gap_for_retune": false,
+      "board_session": 1,
+      "fs_hz": 25600000,
+      "bw_hz": 25600000,
+      "lo_hz": 1000000000,
+      "last_sequence": 80540,
+      "received_samples": 5278334976,
+      "reported_overflows": 0,
+      "reported_starvation": 0
+    }
+  ]
+}

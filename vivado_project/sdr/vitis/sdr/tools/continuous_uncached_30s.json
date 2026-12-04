@@ -1,0 +1,27 @@
+{
+  "payload_bytes": 1540882432,
+  "blocks": 5878,
+  "sessions": 1,
+  "elapsed_seconds": 15.251620800001547,
+  "payload_MBps": 101.03073320573534,
+  "receive_elapsed_seconds": 15.18542160000652,
+  "receive_MBps": 101.45390286690088,
+  "target_MBps": 102.4,
+  "failed": true,
+  "message": "STOPPED: Board stopped continuous capture: DDR ring full / TCP delivery stalled",
+  "continuity_evidence": "software ordinals and board faults; no FPGA sample timestamp",
+  "capture_sessions": [
+    {
+      "pc_session": 1,
+      "intentional_gap_for_retune": false,
+      "board_session": 1,
+      "fs_hz": 25600000,
+      "bw_hz": 25600000,
+      "lo_hz": 1000000000,
+      "last_sequence": 5877,
+      "received_samples": 385220608,
+      "reported_overflows": 0,
+      "reported_starvation": 0
+    }
+  ]
+}
