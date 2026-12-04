@@ -1,34 +1,30 @@
 # SDR 팀 프로젝트
 
-Zynq와 AD9361 기반 보드를 활용해 SDR 수신 시스템을 개발하는 팀 프로젝트입니다.
-FPGA 프로젝트, 보드 설정 소스와 PC 수신 코드를 준비하고 있습니다.
-전체 수신 경로의 보드 동작은 아직 검증하지 않았습니다.
+Zynq와 AD9361 기반 PlutoSky 보드의 SDR 수신 시스템입니다. 현재 1RX/2RX 개발 경로는
+Vitis의 bare-metal 펌웨어와 Python I/Q 도구를 사용합니다. Linux/IIO 경로는 별도로 관리합니다.
 
 ## 프로젝트 구성
 
 | 폴더 | 용도 |
 | --- | --- |
-| `vivado_project/` | FPGA RTL, 핀, 타이밍 제약, Block Design, 프로젝트 생성, 빌드 스크립트 |
-| `sw/` | 보드 PS 펌웨어와 PC 수신, 복조 프로그램 |
+| `vivado_project/sdr/` | Vivado RTL, XDC, Block Design, Vitis 프로젝트 |
+| `vivado_project/sdr/vitis/sdr/` | 현재 bare-metal 펌웨어 `src/`와 PC 수신·제어·시험 도구 `tools/` |
+| `sw/` | Linux 보드 서버, Linux 경로용 PC 수신·저장·복조 프로그램 |
 | `docs/` | 시스템 구성, 데이터 인터페이스, 보드 구동 절차, 시험 결과 |
 
-보드 PS 코드는 `sw/board/`, PC 프로그램은 `sw/host/`, 환경 확인 도구는 `sw/tools/`에 둡니다.
-기존 Vivado 프로젝트는 `vivado_project/sdr/`, PlutoSky 보드 소스는 `vivado_project/plutosky7020/`에 둡니다.
-폴더 배치, ADI HDL 준비와 로컬 백업 위치는 [저장소 관리 구조](docs/repository-layout.md)를 참고합니다.
+폴더 배치와 ADI HDL 준비는 [저장소 관리 구조](docs/repository-layout.md)를 참고합니다.
 
 기능 초안과 초기 목표 스펙은 [SDR 기능 정의서](docs/requirements.md)에 정리합니다.
 
 ## 개발 환경
 
-팀에서 아래 항목을 확정한 뒤 실제 사용 버전을 기록합니다.
-
 | 항목 | 상태 |
 | --- | --- |
 | 보드 모델, 하드웨어 리비전 | OpenSourceSDRLab PlutoSky 7020-SDR (AD9361, PA 포함), 리비전 확인 필요 |
-| Vivado 버전 | 2022.2 (PetaLinux 2022.2, ADI 2022_R2와 맞춤) |
-| PS 개발 도구, 운영체제 | Linux: 제조사 SD 카드 펌웨어(Pluto 기반), [`docs/bringup.md`](docs/bringup.md) 참고 |
-| PC 프로그램 언어, 실행 환경 | Python 3.10+, libiio 0.26, pyadi-iio (`sw/host/`) |
-| 기반 HDL, 펌웨어 소스 버전 | 확정 필요 |
+| Vivado / Vitis | 2022.2 |
+| bare-metal 펌웨어 | Cortex-A9 CPU0 standalone, ADI no-OS 2022_R2, lwIP RAW |
+| bare-metal PC 도구 | Python, NumPy, Matplotlib |
+| Linux 경로 | 제조사 SD 카드 펌웨어, Python PC 도구. [Linux 구동 절차](docs/bringup.md) 참고 |
 
 ## 시작하기
 
@@ -37,8 +33,22 @@ git clone https://github.com/eroun99/SDR.git
 cd SDR
 ```
 
-각 파트의 소스와 사용 방법은 [`vivado_project/README.md`](vivado_project/README.md),
-[`sw/README.md`](sw/README.md), [`docs/bringup.md`](docs/bringup.md)를 참고합니다.
+Vitis 플랫폼과 BSP가 준비된 로컬 작업 폴더에서는 저장소 루트에서 펌웨어를 빌드합니다.
+
+```powershell
+$app = '.\vivado_project\sdr\vitis\sdr'
+& "$app\tools\build.ps1"
+```
+
+빌드한 `Debug/sdr.elf`를 보드에서 실행한 뒤 PC 뷰어를 시작합니다.
+
+```powershell
+python -m pip install -r "$app\tools\requirements-iq.txt"
+python "$app\tools\iq_stream.py" 192.168.10.2 --channels 2 --bw 4000000
+```
+
+플랫폼 준비, 프로토콜, 시험 명령과 기존 실보드 결과는 [bare-metal 수신 프로젝트](vivado_project/sdr/vitis/sdr/README.md)를 참고합니다.
+Linux 서버와 PC 도구는 [Linux 소프트웨어 안내](sw/README.md)에 정리합니다.
 소스가 존재하는 것과 보드에서 검증한 결과는 구분해서 기록합니다.
 파일 참조에는 가능한 한 상대경로를 사용하고, 팀원이 새로 내려받은 환경에서도 빌드되는지 확인합니다.
 
