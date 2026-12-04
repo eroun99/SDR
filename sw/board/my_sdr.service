@@ -1,0 +1,18 @@
+[Unit]
+Description=SDR PS TCP and IIO server
+After=network.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=root
+ExecStart=/usr/local/bin/my_sdr -p 5000
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=10
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=my_sdr
+
+[Install]
+WantedBy=multi-user.target
