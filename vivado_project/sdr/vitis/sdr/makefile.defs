@@ -1,0 +1,11 @@
+# Vitis includes this user file after the generated objects.mk.
+# Keep lwIP linked even when the IDE regenerates its inferred BSP libraries.
+# The outer archive group also resolves lwIP <-> Xilinx/libc dependencies.
+LIBS := -Wl,--start-group -llwip4 $(LIBS) -lm -Wl,--end-group
+LIBS += -Wl,--wrap=Xil_DCacheFlushRange
+
+# Include root-level application sources even before Eclipse refreshes its
+# generated source lists. Driver/board lists remain managed by Vitis.
+OBJS := $(sort $(OBJS) $(patsubst ../src/%.c,./src/%.o,$(wildcard ../src/*.c)))
+# New root modules also need header dependency tracking before IDE refresh.
+-include $(patsubst ../src/%.c,./src/%.d,$(wildcard ../src/*.c))
