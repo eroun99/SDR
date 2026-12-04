@@ -5,6 +5,8 @@
 *.sim/
 *.hw/
 *.ip_user_files/
+xsim.dir/
+xvlog.pb
 
 # Vivado: logs and transient reports
 vivado*.jou
@@ -39,8 +41,9 @@ Desktop.ini
 /tmp/
 /outputs/
 
-# ADI HDL is an independent checkout; see docs/repository-layout.md
+# Independent ADI checkouts; see docs/repository-layout.md
 /vivado_project/hdl/
+/vivado_project/sdr/vitis/no-OS/
 
 # Local build-tool binaries and generated board projects
 /sw/tools/bin/
@@ -51,15 +54,33 @@ Desktop.ini
 .analytics
 RemoteSystemsTempFiles/
 IDE.log
+/vivado_project/sdr/vitis/temp_xsdb_launch_script.tcl
+/vivado_project/sdr/vitis/system_top/.log/
+/vivado_project/sdr/vitis/system_top/logs/
+# Vitis platform outputs, regenerated from system_top.xsa + platform.spr/platform.tcl
+# and sdr/tools/generate_platform.tcl (export/ is ignored by system_top/.gitignore)
+/vivado_project/sdr/vitis/system_top/hw/
+/vivado_project/sdr/vitis/system_top/ps7_cortexa9_0/
+/vivado_project/sdr/vitis/system_top/zynq_fsbl/
+/vivado_project/sdr/vitis/system_top/resources/
+# Per-build Vitis IDE files (bitstream copy, ps7_init, debugger launch scripts)
+/vivado_project/sdr/vitis/*/_ide/
 
 # Transient files in the imported board reference platform
 /docs/references/board/PlutoSky_7020_AD936X_SDR-Vivado2021.1 project/platform/.log/
 /docs/references/board/PlutoSky_7020_AD936X_SDR-Vivado2021.1 project/platform/logs/
 /docs/references/board/PlutoSky_7020_AD936X_SDR-Vivado2021.1 project/platform/tempdsa/
 
-# Do not blanket-ignore .xpr, .bd, .xci, .srcs or .gen.
+# Do not blanket-ignore .xpr, .bd, .xci or .srcs.
 # Inspect source dependencies before excluding additional project files.
+# The current project's sdr.gen/ (BD output products, about 83 MB) is regenerated
+# by Vivado from system.bd: Generate Output Products and Create HDL Wrapper.
+/vivado_project/sdr/sdr.gen/
 
-# SDR captures: large I/Q recordings are stored outside Git (see docs/interface.md)
+# Editor and EDA local state
+.vscode/
+*.kicad_prl
+
+# SDR captures: large I/Q recordings are stored outside Git
 captures/
 *.cs16
