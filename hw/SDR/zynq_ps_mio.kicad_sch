@@ -1,0 +1,26 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "9cd19502-f9b3-4828-9717-20409945cf48")
+	(paper "A4")
+	(title_block
+		(title "Zynq_PS_MIO")
+		(date "2026-12-06")
+		(rev "0.1")
+		(company "SDR Team")
+		(comment 1 "Ref: docs/references/board/schematic_SDR.pdf p.8")
+		(comment 2 "Spec: docs/hw-design-spec.md")
+	)
+	(lib_symbols)
+	(text "Zynq_PS_MIO  (참고 보드 회로도 p.8)\n\n- MIO Bank 500 (3.3V): QSPI, 부팅 스트랩, LED\n- MIO Bank 501 (1.8V): ETH RGMII, USB ULPI, SD, UART\n- 시트 핀으로 각 주변장치 시트와 연결\n\n상태: 뼈대. 결정 항목 HD-xx는 docs/hw-design-spec.md 참고"
+		(exclude_from_sim no)
+		(at 20.32 20.32 0)
+		(effects
+			(font (face "Malgun Gothic") (size 1.27 1.27))
+			(justify left top)
+		)
+		(uuid "eab1c3da-82c2-45a9-9f1d-ba8258c2bef2")
+	)
+	(embedded_fonts no)
+)

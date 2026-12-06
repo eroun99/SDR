@@ -3,6 +3,7 @@
 개발 과정에서 다음 문서를 작성합니다.
 
 - [`requirements.md`](requirements.md): SDR 기능 초안, HW, FW와 PC SW 스펙
+- [`hw-design-spec.md`](hw-design-spec.md): 보드 직접 설계 사양 초안. 참고 보드 블록 구성, 변경점 결정표, 전원 트리, Zynq 뱅크와 AD9361 핀 배치, KiCad 시트 구조
 - `architecture.md`: 시스템 구성, 담당 범위, 데이터 흐름
 - [`interface.md`](interface.md): I/Q 비트 폭, 순서, 샘플률, 캡처 파일 형식
 - [`bringup.md`](bringup.md): Linux 펌웨어로 보드를 구동해 PC에서 IQ를 받기까지의 단계별 절차, 복구 방법

@@ -1,0 +1,26 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "b7bfa27e-d32b-453c-b25e-59be2d4eecdc")
+	(paper "A4")
+	(title_block
+		(title "Power_Zynq")
+		(date "2026-12-06")
+		(rev "0.1")
+		(company "SDR Team")
+		(comment 1 "Ref: docs/references/board/schematic_SDR.pdf p.2")
+		(comment 2 "Spec: docs/hw-design-spec.md")
+	)
+	(lib_symbols)
+	(text "Power_Zynq  (참고 보드 회로도 p.2)\n\n- VCC1V0: VCCINT, VCCBRAM, VCCPINT (참고: TPS82130)\n- VCC1V8: VCCAUX, VCCPAUX, VCCPLL, Bank 501\n- VCC1V35: DDR3L, VCCO_DDR (+ VTT/VREF 확인 필요)\n- VCC3V3: Bank 500, 주변장치\n- VCCO_34 / VCCO_35 레일 (HD-06 결정)\n- PG 연쇄 전원 순서 1.0 -> 1.8 -> 1.35 -> 3.3 (확인 필요)\n\n상태: 뼈대. 결정 항목 HD-xx는 docs/hw-design-spec.md 참고"
+		(exclude_from_sim no)
+		(at 20.32 20.32 0)
+		(effects
+			(font (face "Malgun Gothic") (size 1.27 1.27))
+			(justify left top)
+		)
+		(uuid "6fa589ca-947a-46f7-9ed7-ab900dacf585")
+	)
+	(embedded_fonts no)
+)

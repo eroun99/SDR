@@ -1,0 +1,26 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "b2fd49cf-ea90-4543-8487-e38eb10682cd")
+	(paper "A4")
+	(title_block
+		(title "Zynq_Config")
+		(date "2026-12-06")
+		(rev "0.1")
+		(company "SDR Team")
+		(comment 1 "Ref: docs/references/board/schematic_SDR.pdf p.4")
+		(comment 2 "Spec: docs/hw-design-spec.md")
+	)
+	(lib_symbols)
+	(text "Zynq_Config  (참고 보드 회로도 p.4)\n\n- Bank 0: JTAG, PROGRAM_B, INIT_B, DONE, CFGBVS\n- 부팅 모드 스위치 (MIO2~MIO8 스트랩)\n- QSPI 플래시, PS_POR_B / PS_SRST_B 리셋\n- XADC (VP/VN, VREF), 상태 LED\n\n상태: 뼈대. 결정 항목 HD-xx는 docs/hw-design-spec.md 참고"
+		(exclude_from_sim no)
+		(at 20.32 20.32 0)
+		(effects
+			(font (face "Malgun Gothic") (size 1.27 1.27))
+			(justify left top)
+		)
+		(uuid "457a0153-e2ea-486d-985d-faf457a9d5d4")
+	)
+	(embedded_fonts no)
+)
