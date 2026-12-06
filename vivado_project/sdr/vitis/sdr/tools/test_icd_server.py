@@ -152,7 +152,7 @@ int rx_config_set_gain(unsigned m,int16_t g) { if(gain_ret) return gain_ret;last
 int rx_config_ready(void) { return config_ready_flag; }
 unsigned rx_config_rx_mask(void) { return cfg_mask; }
 static uint8_t test_ring[RING_COUNT][BLOCK_BYTES] __attribute__((aligned(4096)));
-static int legacy_connected, owner, releases, uncached_mode=PLUTOSKY_STREAM_UNCACHED;
+static int legacy_connected, owner, releases, uncached_mode=SDR_STREAM_UNCACHED;
 int rx_stream_claim_ring(void) { if(legacy_connected || owner) return -EBUSY;owner=1;return 0; }
 void rx_stream_release_ring(void) { axi_dmac_write(NULL,0x400,0);owner=0;releases++; }
 uint8_t *rx_stream_ring(void) { return &test_ring[0][0]; }
@@ -454,7 +454,7 @@ int main(int argc,char **argv) {
   connect(&pcb1);good_config(1,25600000,20000000,8192);send_start(0);expect_ack(0x11,0);
   err_cb(NULL,ERR_RST);active_pcb=NULL;
   assert(!icd.pcb && !owner && hw_count==0 && icd.state==IDLE);
-#if PLUTOSKY_STREAM_UNCACHED
+#if SDR_STREAM_UNCACHED
   assert(barriers>0 && invalidations==0);
 #else
   assert(invalidations>0 && barriers==0);
@@ -510,8 +510,8 @@ with tempfile.TemporaryDirectory(prefix='sdr-icd-') as directory:
     executable = temp / 'test'
     for uncached, blocks in ((1, 32), (0, 256)):
         subprocess.run(['gcc', '-std=gnu11', '-O2', '-no-pie', '-Wall', '-Wextra', '-Werror',
-                        '-DPLUTOSKY_STREAM_UNCACHED=' + str(uncached),
-                        '-DPLUTOSKY_STREAM_RING_BLOCKS=' + str(blocks),
+                        '-DSDR_STREAM_UNCACHED=' + str(uncached),
+                        '-DSDR_STREAM_RING_BLOCKS=' + str(blocks),
                         '-I' + str(temp), '-I' + str(app / 'src'), str(temp / 'test.c'),
                         '-o', str(executable)], check=True)
         stream = temp / f'session-{blocks}.bin'

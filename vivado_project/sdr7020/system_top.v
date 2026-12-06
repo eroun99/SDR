@@ -1,4 +1,4 @@
-// system_top.v : PlutoSky 7020 최상위 모듈
+// system_top.v : SDR 7020 최상위 모듈
 //   - 블록 디자인(system_wrapper)을 감싸고, AD9361 제어핀(양방향 GPIO)만 여기서 처리한다.
 //   - 포트 이름은 system_constr.xdc 의 get_ports 이름과 같아야 한다.
 `timescale 1ns/100ps

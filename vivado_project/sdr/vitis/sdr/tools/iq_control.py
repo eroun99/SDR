@@ -1,4 +1,4 @@
-"""PlutoSky TCP control and IQ1 snapshot parsing on port 5001."""
+"""SDR TCP control and IQ1 snapshot parsing on port 5001."""
 from __future__ import annotations
 
 from dataclasses import dataclass

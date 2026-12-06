@@ -75,7 +75,7 @@ int main(void)
 
     Xil_ICacheEnable();
     Xil_DCacheEnable();
-    printf("\r\nPlutoSky bare-metal RX1: Fs=%" PRIu32 " RF_BW=%" PRIu32 "\r\n",
+    printf("\r\nSDR bare-metal RX1: Fs=%" PRIu32 " RF_BW=%" PRIu32 "\r\n",
            (uint32_t)RX_SAMPLE_RATE_HZ, (uint32_t)RX_RF_BANDWIDTH_HZ);
     printf("RX_BW_POLICY fs=ceil(bw*32/25) rx1_max_bw=%u rx2_max_bw=%u\r\n",
            RX_CONFIG_1RX_BW_MAX_HZ, RX_CONFIG_2RX_BW_MAX_HZ);

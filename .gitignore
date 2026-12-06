@@ -47,7 +47,7 @@ Desktop.ini
 
 # Local build-tool binaries and generated board projects
 /sw/tools/bin/
-/vivado_project/plutosky7020/build/
+/vivado_project/sdr7020/build/
 
 # Vitis/Eclipse workspace caches and local session state
 .metadata/
@@ -67,9 +67,9 @@ IDE.log
 /vivado_project/sdr/vitis/*/_ide/
 
 # Transient files in the imported board reference platform
-/docs/references/board/PlutoSky_7020_AD936X_SDR-Vivado2021.1 project/platform/.log/
-/docs/references/board/PlutoSky_7020_AD936X_SDR-Vivado2021.1 project/platform/logs/
-/docs/references/board/PlutoSky_7020_AD936X_SDR-Vivado2021.1 project/platform/tempdsa/
+/docs/references/board/SDR_7020_AD936X-Vivado2021.1 project/platform/.log/
+/docs/references/board/SDR_7020_AD936X-Vivado2021.1 project/platform/logs/
+/docs/references/board/SDR_7020_AD936X-Vivado2021.1 project/platform/tempdsa/
 
 # Do not blanket-ignore .xpr, .bd, .xci or .srcs.
 # Inspect source dependencies before excluding additional project files.

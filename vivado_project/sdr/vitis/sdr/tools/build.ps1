@@ -19,8 +19,8 @@ $taskCommon = @('-mcpu=cortex-a9','-mfpu=vfpv3','-mfloat-abi=hard','-g3','-O2',
     ('-I'+$taskInclude),('-I'+(Join-Path $taskApp 'src\board')),
     ('-I'+(Join-Path $taskApp 'src')),('-I'+(Join-Path $taskApp 'src\no-OS')))
 $taskObjects = @()
-if ($CachedRing) { $taskCommon += '-DPLUTOSKY_STREAM_UNCACHED=0' }
-$taskCommon += ('-DPLUTOSKY_STREAM_RING_BLOCKS='+$RingBlocks)
+if ($CachedRing) { $taskCommon += '-DSDR_STREAM_UNCACHED=0' }
+$taskCommon += ('-DSDR_STREAM_RING_BLOCKS='+$RingBlocks)
 foreach ($taskSource in Get-ChildItem -LiteralPath (Join-Path $taskApp 'src') -Recurse -File -Filter '*.c' | Sort-Object FullName) {
     $taskRelative = $taskSource.FullName.Substring((Join-Path $taskApp 'src').Length + 1)
     $taskObject = Join-Path $taskObjectRoot ($taskRelative + '.o')

@@ -71,7 +71,7 @@ static uint32_t ad9361_num_phy_chan(struct axiadc_converter *conv)
 	return conv->chip_info->num_channels;
 }
 
-#if PLUTOSKY_TUNE_DIAGNOSTICS
+#if SDR_TUNE_DIAGNOSTICS
 static struct {
 	uint32_t common_bad;
 	uint32_t common_or;
@@ -103,7 +103,7 @@ static int32_t ad9361_check_pn(struct ad9361_rf_phy *phy, bool tx,
 	axi_adc_read(axi_adc, AXI_ADC_REG_STATUS, &adi_reg_status);
 	if (!tx && !(adi_reg_status & AXI_ADC_STATUS))
 		failed = 1;
-#if PLUTOSKY_TUNE_DIAGNOSTICS
+#if SDR_TUNE_DIAGNOSTICS
 	tune_diagnostics.common_or |= adi_reg_status;
 	if (!tx && !(adi_reg_status & AXI_ADC_STATUS))
 		tune_diagnostics.common_bad++;
@@ -114,7 +114,7 @@ static int32_t ad9361_check_pn(struct ad9361_rf_phy *phy, bool tx,
 			     &adi_reg_chan_status);
 		if (adi_reg_chan_status)
 			failed = 1;
-#if PLUTOSKY_TUNE_DIAGNOSTICS
+#if SDR_TUNE_DIAGNOSTICS
 		tune_diagnostics.channel_or[chan] |= adi_reg_chan_status;
 		if (adi_reg_chan_status)
 			tune_diagnostics.channel_bad[chan]++;
@@ -379,7 +379,7 @@ int32_t ad9361_dig_interface_timing_analysis(struct ad9361_rf_phy *phy,
  * @param tx Set if TX.
  * @return 0 in case of success, negative error code otherwise.
  */
-#ifdef PLUTOSKY_RX_SAMPLE_RATE_HZ
+#ifdef SDR_RX_SAMPLE_RATE_HZ
 /* The fast sweep visits 32 edge points. Search the complete clock/data
  * matrix if neither edge contains a valid window, as in ADI AN-1441. */
 static int32_t ad9361_dig_tune_full(struct ad9361_rf_phy *phy, bool tx)
@@ -429,13 +429,13 @@ static int32_t ad9361_dig_tune_full(struct ad9361_rf_phy *phy, bool tx)
 static int32_t ad9361_dig_tune_delay(struct ad9361_rf_phy *phy,
 				     uint32_t max_freq, enum dig_tune_flags flags, bool tx)
 {
-#ifdef PLUTOSKY_RX_SAMPLE_RATE_HZ
-#if PLUTOSKY_RX_SAMPLE_RATE_HZ == 0
+#ifdef SDR_RX_SAMPLE_RATE_HZ
+#if SDR_RX_SAMPLE_RATE_HZ == 0
 #error "Fixed-rate tuning requires a nonzero sample rate"
 #endif
-	/* Boot uses PLUTOSKY_RX_SAMPLE_RATE_HZ; runtime SET_RX supplies its exact
+	/* Boot uses SDR_RX_SAMPLE_RATE_HZ; runtime SET_RX supplies its exact
 	 * new rate. Never substitute the boot rate when qualifying another rate. */
-	const uint32_t rates[] = {max_freq ? max_freq : PLUTOSKY_RX_SAMPLE_RATE_HZ};
+	const uint32_t rates[] = {max_freq ? max_freq : SDR_RX_SAMPLE_RATE_HZ};
 #else
 	static const uint32_t rates[] = {25000000U, 40000000U, 61440000U};
 #endif
@@ -444,7 +444,7 @@ static int32_t ad9361_dig_tune_delay(struct ad9361_rf_phy *phy,
 	int32_t clock_status;
 	bool half_data_rate;
 	uint8_t field[2][16];
-#if PLUTOSKY_TUNE_DIAGNOSTICS
+#if SDR_TUNE_DIAGNOSTICS
 	uint32_t pass_count, sample_clock, control;
 	int32_t candidate;
 #endif
@@ -457,7 +457,7 @@ static int32_t ad9361_dig_tune_delay(struct ad9361_rf_phy *phy,
 
 	memset(field, 0, 32);
 	for (r = 0; r < (max_freq ? NO_OS_ARRAY_SIZE(rates) : 1); r++) {
-#if PLUTOSKY_TUNE_DIAGNOSTICS
+#if SDR_TUNE_DIAGNOSTICS
 		memset(&tune_diagnostics, 0, sizeof(tune_diagnostics));
 		pass_count = 0;
 #endif
@@ -471,7 +471,7 @@ static int32_t ad9361_dig_tune_delay(struct ad9361_rf_phy *phy,
 			}
 		}
 
-#if PLUTOSKY_TUNE_DIAGNOSTICS
+#if SDR_TUNE_DIAGNOSTICS
 		/* Read before the delay sweep so a rate-specific failure includes
 		 * the active clock chain and interface state, not only boot defaults. */
 		printf("TUNE_CLOCK phase=%s requested_fs_hz=%"PRIu32
@@ -509,7 +509,7 @@ static int32_t ad9361_dig_tune_delay(struct ad9361_rf_phy *phy,
 				 */
 				ad9361_set_intf_delay(phy, tx, i ? 15 : 0,
 						      i ? 15 - j : j, j == 0);
-#if PLUTOSKY_TUNE_DIAGNOSTICS
+#if SDR_TUNE_DIAGNOSTICS
 				candidate = ad9361_check_pn(phy, tx, 4);
 				field[i][j] |= candidate;
 				if (!candidate)
@@ -520,7 +520,7 @@ static int32_t ad9361_dig_tune_delay(struct ad9361_rf_phy *phy,
 			}
 		}
 
-#if PLUTOSKY_TUNE_DIAGNOSTICS
+#if SDR_TUNE_DIAGNOSTICS
 		sample_clock = clk_get_rate(phy, phy->ref_clk_scale[RX_SAMPL_CLK]);
 		axi_adc_read(phy->rx_adc, AXI_ADC_REG_CNTRL, &control);
 		printf("TUNE_RATE phase=%s fs_hz=%"PRIu32" pass=%"PRIu32"/32 "
@@ -547,7 +547,7 @@ static int32_t ad9361_dig_tune_delay(struct ad9361_rf_phy *phy,
 
 	if (!c0 && !c1) {
 		ad9361_dig_tune_verbose_print(phy, field, tx, -1, -1);
-#ifdef PLUTOSKY_RX_SAMPLE_RATE_HZ
+#ifdef SDR_RX_SAMPLE_RATE_HZ
 		if (!ad9361_dig_tune_full(phy, tx)) return 0;
 		if (!tx && (phy->pdata->port_ctrl.pp_conf[2] & LVDS_MODE)) {
 			int32_t port = ad9361_spi_read(phy->spi, REG_PARALLEL_PORT_CONF_1);
@@ -820,7 +820,7 @@ int32_t ad9361_post_setup(struct ad9361_rf_phy *phy)
 
 	flags = 0x0;
 
-#ifdef PLUTOSKY_RX_SAMPLE_RATE_HZ
+#ifdef SDR_RX_SAMPLE_RATE_HZ
 	/* Keep max_freq nonzero: the upstream max_freq=0 path clears a tuning
 	 * error before returning. Both RX and TX PN checks remain mandatory. */
 	tune_frequency = phy->pdata->rx_path_clks[5];
@@ -829,7 +829,7 @@ int32_t ad9361_post_setup(struct ad9361_rf_phy *phy)
 	printf("TUNE_POLICY fixed_rate_hz=%"PRIu32" strict=1\r\n", tune_frequency);
 #endif
 
-#if PLUTOSKY_TUNE_DIAGNOSTICS
+#if SDR_TUNE_DIAGNOSTICS
 	printf("TUNE_CONFIG rx2tx2=%d channels=%"PRIu32" rx_filter=0x%02"PRIx32
 	       " port1=0x%02"PRIx32" port2=0x%02"PRIx32" port3=0x%02"PRIx32"\r\n",
 	       (int)rx2tx2, num_chan,
@@ -840,7 +840,7 @@ int32_t ad9361_post_setup(struct ad9361_rf_phy *phy)
 #endif
 
 	axi_adc_read(rx_adc, ADI_REG_ID, &id);
-#ifdef PLUTOSKY_RX_SAMPLE_RATE_HZ
+#ifdef SDR_RX_SAMPLE_RATE_HZ
 	if (id != 0 || phy->pdata->dig_interface_tune_skipmode != 0) {
 		printf("TUNE_POLICY_FAIL primary_id=%"PRIu32" skip_mode=%u\r\n",
 		       id, (unsigned)phy->pdata->dig_interface_tune_skipmode);

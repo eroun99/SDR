@@ -164,7 +164,7 @@ int main(void) {
   unsigned i, guard, before;
   int real_before;
   assert(rx_stream_init(&dmac,&phy)==0 && flushed==1);
-#if PLUTOSKY_STREAM_UNCACHED
+#if SDR_STREAM_UNCACHED
   assert(payload_uncached && mmu_sections==sizeof(buffers)/MMU_SECTION_BYTES && skipped_flush_calls==0);
 #else
   assert(!payload_uncached && mmu_sections==0);
@@ -174,7 +174,7 @@ int main(void) {
   real_before=flushed;
   Xil_DCacheFlushRange((INTPTR)buffers+32,1460);
   Xil_DCacheFlushRange((INTPTR)buffers+sizeof(buffers)-32,32);
-#if PLUTOSKY_STREAM_UNCACHED
+#if SDR_STREAM_UNCACHED
   assert(flushed==real_before && skipped_flush_calls==2);
 #else
   assert(flushed==real_before+2 && skipped_flush_calls==0);
@@ -215,7 +215,7 @@ int main(void) {
     ack_all();assert(!stream.fault && stream.in_dma==3 && hw_count==3);
   }
   assert(stream.next_ack==stream.completed);
-#if PLUTOSKY_STREAM_UNCACHED
+#if SDR_STREAM_UNCACHED
   assert(invalidated==0 && barriers>=83 && skipped_flush_calls>0);
   assert(skipped_flush_calls==payload_flush_calls);
 #else
@@ -310,8 +310,8 @@ with tempfile.TemporaryDirectory(prefix='sdr-rx-stream-') as directory:
         # Old WSL PIE loaders can relocate a large-alignment BSS to a 4 KiB
         # boundary. The target ELF is fixed-address; match that here.
         subprocess.run(['gcc', '-std=c11', '-O2', '-no-pie', '-Wall', '-Wextra', '-Werror',
-                        '-DPLUTOSKY_STREAM_UNCACHED='+str(int(not cached)),
-                        '-DPLUTOSKY_STREAM_RING_BLOCKS='+str(blocks),
+                        '-DSDR_STREAM_UNCACHED='+str(int(not cached)),
+                        '-DSDR_STREAM_RING_BLOCKS='+str(blocks),
                         '-I'+str(temp), '-I'+str(app / 'src'), str(temp / 'test.c'),
                         str(temp / 'cache.c'), '-Wl,--wrap=Xil_DCacheFlushRange',
                         '-o', str(executable)], check=True)

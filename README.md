@@ -1,6 +1,6 @@
 # SDR 팀 프로젝트
 
-Zynq와 AD9361 기반 PlutoSky 보드의 SDR 수신 시스템입니다. 현재 1RX/2RX 개발 경로는
+Zynq와 AD9361 기반 SDR 보드의 수신 시스템입니다. 현재 1RX/2RX 개발 경로는
 Vitis의 bare-metal 펌웨어와 Python I/Q 도구를 사용합니다. Linux/IIO 경로는 별도로 관리합니다.
 
 ## 프로젝트 구성
@@ -20,7 +20,7 @@ Vitis의 bare-metal 펌웨어와 Python I/Q 도구를 사용합니다. Linux/IIO
 
 | 항목 | 상태 |
 | --- | --- |
-| 보드 모델, 하드웨어 리비전 | OpenSourceSDRLab PlutoSky 7020-SDR (AD9361, PA 포함), 리비전 확인 필요 |
+| 보드 모델, 하드웨어 리비전 | OpenSourceSDRLab 7020-SDR (AD9361, PA 포함), 리비전 확인 필요 |
 | Vivado / Vitis | 2022.2 |
 | bare-metal 펌웨어 | Cortex-A9 CPU0 standalone, ADI no-OS 2022_R2, lwIP RAW |
 | bare-metal PC 도구 | Python, NumPy, Matplotlib |

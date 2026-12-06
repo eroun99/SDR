@@ -47,21 +47,21 @@
 #define AD9363A_DEVICE			0 /* set it 1 if AD9363A device is used, 0 otherwise */
 
 /* Local bring-up diagnostics; keep all PN checks and failure handling active. */
-#define PLUTOSKY_TUNE_DIAGNOSTICS 1
+#define SDR_TUNE_DIAGNOSTICS 1
 
 /* Boot rate. Runtime Fs changes use rx_config and strict PN tuning at the
  * requested rate, rather than qualifying unrelated 40/61.44 MSPS rates. */
-#define PLUTOSKY_RX_SAMPLE_RATE_HZ 25600000U
+#define SDR_RX_SAMPLE_RATE_HZ 25600000U
 
 /* DDR payload is only handed from RX DMA to GEM; keep CPU/TCP headers cached.
- * Build with -DPLUTOSKY_STREAM_UNCACHED=0 for the cached-ring comparison. */
-#ifndef PLUTOSKY_STREAM_UNCACHED
-#define PLUTOSKY_STREAM_UNCACHED 1
+ * Build with -DSDR_STREAM_UNCACHED=0 for the cached-ring comparison. */
+#ifndef SDR_STREAM_UNCACHED
+#define SDR_STREAM_UNCACHED 1
 #endif
 
 /* Transient TCP stalls need headroom as well as sufficient sustained speed. */
-#ifndef PLUTOSKY_STREAM_RING_BLOCKS
-#define PLUTOSKY_STREAM_RING_BLOCKS 256U /* 64 MiB, about 655 ms at 102.4 MB/s */
+#ifndef SDR_STREAM_RING_BLOCKS
+#define SDR_STREAM_RING_BLOCKS 256U /* 64 MiB, about 655 ms at 102.4 MB/s */
 #endif
 
 #ifndef XILINX_PLATFORM

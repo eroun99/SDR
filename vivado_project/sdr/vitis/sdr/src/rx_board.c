@@ -1,6 +1,6 @@
 /***************************************************************************//**
  *   @file   rx_board.c
- *   @brief  PlutoSky AD9361 and snapshot DMA setup.
+ *   @brief  SDR AD9361 and snapshot DMA setup.
  *   @author DBogdan (dragos.bogdan@analog.com)
 ********************************************************************************
  * Copyright 2013(c) Analog Devices, Inc.
@@ -68,11 +68,11 @@ static struct xil_gpio_init_param xil_gpio_param = {
 #define SPI_PARAM (&xil_spi_param)
 
 static struct axi_adc_init rx_adc_init = {
-    .name = "plutosky_rx1", .base = RX_CORE_BASEADDR,
+    .name = "sdr_rx1", .base = RX_CORE_BASEADDR,
     .num_channels = 2, .num_slave_channels = 2
 };
 static struct axi_dac_init tx_dac_init = {
-    .name = "plutosky_tx", .base = TX_CORE_BASEADDR,
+    .name = "sdr_tx", .base = TX_CORE_BASEADDR,
     .num_channels = 2, .rate = 1
 };
 

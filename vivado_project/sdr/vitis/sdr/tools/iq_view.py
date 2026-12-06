@@ -1,4 +1,4 @@
-"""PlutoSky RX1 TCP snapshot viewer: I/Q waveform, constellation, and FFT."""
+"""SDR RX1 TCP snapshot viewer: I/Q waveform, constellation, and FFT."""
 from __future__ import annotations
 
 import argparse
@@ -103,7 +103,7 @@ class SnapshotView:
         self.legend_mode = None
         self.stats_prefix = ''
         self.figure = plt.figure(figsize=(12, 11 if continuous else 10))
-        self.figure.canvas.manager.set_window_title('PlutoSky continuous I/Q' if continuous else 'PlutoSky I/Q snapshots')
+        self.figure.canvas.manager.set_window_title('SDR continuous I/Q' if continuous else 'SDR I/Q snapshots')
         grid = self.figure.add_gridspec(2, 2, height_ratios=(1, 1.35),
             left=.075, right=.97, top=.83, bottom=.36 if continuous else .29, hspace=.52, wspace=.30)
         self.time_axes = self.figure.add_subplot(grid[0, 0])
@@ -113,8 +113,8 @@ class SnapshotView:
         self.spectrum_grid = grid[1, :].subgridspec(2, 1, hspace=.75)
         self.fft_axes2 = self.figure.add_subplot(self.spectrum_grid[1, 0])
         self.fft_axes2.set_visible(False)
-        self.figure.suptitle('PlutoSky RX1 | Continuous TCP I/Q | AD9361 internal rate control' if continuous else
-                            'PlutoSky RX1 | TCP I/Q snapshots | gaps between blocks', fontsize=15, y=.98)
+        self.figure.suptitle('SDR RX1 | Continuous TCP I/Q | AD9361 internal rate control' if continuous else
+                            'SDR RX1 | TCP I/Q snapshots | gaps between blocks', fontsize=15, y=.98)
         self.info = self.figure.text(.075, .925, 'Waiting for I/Q...', fontsize=11)
         self.stats = self.figure.text(.075, .88, '', fontsize=10)
         self.message = self.figure.text(.075, .075, '', fontsize=10)
@@ -329,7 +329,7 @@ class SnapshotView:
         self.info.set_text(f'{frame.channels}RX (plot {shown})   LO {frame.lo_hz / 1e6:.6f} MHz   Fs {mhz_text(frame.fs_hz)} MSPS/ch'
                            f'   BW span {mhz_text(frame.fs_hz)} MHz'
                            f'   (RF filter {mhz_text(frame.bw_hz)} MHz)')
-        self.figure.suptitle(f'PlutoSky {frame.channels}RX | Continuous TCP I/Q' if self.continuous else 'PlutoSky | TCP I/Q snapshots', fontsize=15, y=.98)
+        self.figure.suptitle(f'SDR {frame.channels}RX | Continuous TCP I/Q' if self.continuous else 'SDR | TCP I/Q snapshots', fontsize=15, y=.98)
         rms = np.sqrt(np.mean(iq.astype(float) ** 2) * 2)
         rms_text = f'{rms:.1f} counts'
         if both:

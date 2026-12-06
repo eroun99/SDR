@@ -1,6 +1,6 @@
 # Linux TCP 단독 성능 측정
 
-목적은 현재 PlutoSky의 Linux TCP 처리량을 표준 iperf3로 확인하는 것이다.
+목적은 현재 SDR의 Linux TCP 처리량을 표준 iperf3로 확인하는 것이다.
 자체 SDR 서버나 tcp-source 도구의 결과를 Linux 절대 한계로 간주하지 않는다.
 그래픽 서비스를 임시 마스크한 조건은 유지하고 다른 수신/속도 시험은 종료한다.
 
