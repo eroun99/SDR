@@ -660,7 +660,7 @@ static u32_t get_Realtek_phy_speed(XEmacPs *xemacpsp, u32_t phy_addr)
 	}
 	xil_printf("autonegotiation complete \r\n");
 
-	/* PlutoSky RTL8211F (ID2 0xC916): PHYSR is page 0xA43,
+	/* SDR RTL8211F (ID2 0xC916): PHYSR is page 0xA43,
 	 * register 0x1A. Keep the original path for other Realtek models.
 	 * This local copy overrides the BSP archive object; installed tools
 	 * and generated BSP sources are not patched. */

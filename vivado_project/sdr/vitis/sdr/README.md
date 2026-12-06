@@ -1,4 +1,4 @@
-# PlutoSky 1RX / 2RX bare-metal
+# SDR 1RX / 2RX bare-metal
 
 현재 XSA와 제조사 AD9361 설정을 바탕으로 한 CPU0 standalone 앱이다.
 ADI 드라이버는 `2022_R2`, commit `2a3131425354b4345d502895b2df359ac16408e7`에서 복사했다.
@@ -286,7 +286,7 @@ Set-Location C:\02_projects\12_SDR\vivado_project\sdr\vitis\sdr
 .\tools\build.ps1               # Debug/sdr.elf, uncached
 ```
 
-`PLUTOSKY_STREAM_UNCACHED=0`은 비교용이며, 빌드/링크의 wrap 옵션도 두 모드에 공통이다.
+`SDR_STREAM_UNCACHED=0`은 비교용이며, 빌드/링크의 wrap 옵션도 두 모드에 공통이다.
 GUI 빌드는 `makefile.defs`, 직접 빌드는 `build.ps1`에 `--wrap=Xil_DCacheFlushRange`를 저장했다.
 새 정책은 펌웨어 변경이므로 이번에는 보드 ELF를 다시 다운로드해야 한다. XSA/bitstream 변경은 없다.
 
@@ -520,14 +520,14 @@ APPLIED는 no-OS 드라이버 readback이며 물리 클록 측정이 아니다.
 
 ## RX 튜닝 실패 진단
 
-`app_config.h`의 `PLUTOSKY_TUNE_DIAGNOSTICS=1`은 로컬 no-OS 사본
+`app_config.h`의 `SDR_TUNE_DIAGNOSTICS=1`은 로컬 no-OS 사본
 `ad9361_conv.c`, `ad9361_api.c`의 진단 출력을 활성화한다.
 튜닝 검사와 실패 처리는 유지하며, `TUNE_RATE`에 각 검사 속도의 통과 후보 수와
 FPGA common/channel 상태를 출력한다. ADI 기본 튜너는 25/40/61.44 MSPS 결과를
 합산한다. 보드 로그에서는 25 MSPS에 8/32 후보가 통과했고, 40/61.44 MSPS에는
 통과 후보가 없어 초기화가 실패했다.
 
-현재 앱은 부팅 시 `PLUTOSKY_RX_SAMPLE_RATE_HZ=25600000`을 Fs 설정과 튜닝에 함께 사용한다.
+현재 앱은 부팅 시 `SDR_RX_SAMPLE_RATE_HZ=25600000`을 Fs 설정과 튜닝에 함께 사용한다.
 `TUNE_POLICY fixed_rate_hz=25600000 strict=1`에 이어 RX/TX의 PN 검사를 목표 속도에서
 수행한다. 고속 전체 범위를 보증하는 설정이 아니며, 25.6 MSPS 통과 여부도 재실행 로그로
 확인해야 한다. ADI 원본의 `max_freq=0` 경로는 실패 코드를 0으로 바꾸므로 사용하지 않는다.

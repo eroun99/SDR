@@ -20,7 +20,7 @@
 
 #define BLOCK_BYTES RX_STREAM_BLOCK_BYTES
 #define BLOCK_SAMPLES (BLOCK_BYTES / 4U)
-#define RING_COUNT PLUTOSKY_STREAM_RING_BLOCKS
+#define RING_COUNT SDR_STREAM_RING_BLOCKS
 #define DMA_DEPTH 3U /* Four hardware IDs; leave one ID out of flight. */
 #define HEADER_BYTES 64U
 #define WARMUP_BLOCKS 2U
@@ -461,7 +461,7 @@ int rx_stream_init(struct axi_dmac *dmac, struct ad9361_rf_phy *phy)
      * RX DMA yet. NORM_NONCACHE covers both inner and outer cacheability. */
     payload_uncached = 0;
     Xil_DCacheFlushRange((INTPTR)buffers, sizeof(buffers));
-#if PLUTOSKY_STREAM_UNCACHED
+#if SDR_STREAM_UNCACHED
     for (offset = 0; offset < sizeof(buffers); offset += MMU_SECTION_BYTES)
         Xil_SetTlbAttributes((INTPTR)buffers + offset, NORM_NONCACHE);
     dmb();

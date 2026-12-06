@@ -14,7 +14,7 @@ GitHub에서 관리하는 최상위 구조는 다음과 같습니다.
 ├─ vivado_project/
 │  ├─ sdr/                       현재 Vivado 프로젝트와 Block Design
 │  │  └─ vitis/sdr/              bare-metal 펌웨어(src)와 PC 도구(tools)
-│  └─ plutosky7020/              보드 RTL, XDC, PS7 preset, 참고 Tcl
+│  └─ sdr7020/                   보드 RTL, XDC, PS7 preset, 참고 Tcl
 ├─ .gitignore
 └─ README.md
 ```
@@ -26,7 +26,7 @@ GitHub에서 관리하는 최상위 구조는 다음과 같습니다.
 | `vivado_project/hdl/` | ADI HDL 별도 저장소, 라이선스와 Git 기록 보존 |
 | `vivado_project/sdr/vitis/no-OS/` | ADI no-OS 별도 체크아웃. 앱 빌드에 쓰는 사본은 `vitis/sdr/src/no-OS/` |
 | `sw/tools/bin/` | 로컬 빌드 도구 `make.exe` |
-| `vivado_project/plutosky7020/build/` | 참고 Tcl로 만드는 실험 프로젝트 |
+| `vivado_project/sdr7020/build/` | 참고 Tcl로 만드는 실험 프로젝트 |
 | `outputs/`, `captures/` | 로컬 결과와 I/Q 캡처 (`outputs/measurements/`에 벤치마크 JSON과 iperf 결과) |
 | `vivado_project/sdr/sdr.gen/` | Vivado가 `system.bd`에서 만드는 출력물 |
 | `vivado_project/sdr/vitis/system_top/`의 `export/`, `hw/`, `ps7_cortexa9_0/`, `zynq_fsbl/`, `resources/` | Vitis 플랫폼 생성물 |
@@ -35,7 +35,7 @@ GitHub에서 관리하는 최상위 구조는 다음과 같습니다.
 ## ADI HDL 준비
 
 기존 ADI HDL 체크아웃은 `SDR/hdl/`에서 `vivado_project/hdl/`로 옮겼습니다.
-ADI 원격 저장소와 로컬 `plutosky` 브랜치, 기존 빌드 결과를 보존했습니다.
+ADI 원격 저장소와 로컬 `sdr` 브랜치, 기존 빌드 결과를 보존했습니다.
 2026-10-14 정리 시점의 HEAD는 `ae6e248f219a5bb2e63733c762e9561c072d037e`입니다.
 
 새 PC에서는 프로젝트 루트에서 다음 명령으로 같은 소스 버전을 준비할 수 있습니다.
@@ -43,11 +43,11 @@ ADI 원격 저장소와 로컬 `plutosky` 브랜치, 기존 빌드 결과를 보
 
 ```powershell
 git clone --branch hdl_2022_r2 https://github.com/analogdevicesinc/hdl.git vivado_project/hdl
-git -C vivado_project/hdl checkout -b plutosky ae6e248f219a5bb2e63733c762e9561c072d037e
+git -C vivado_project/hdl checkout -b sdr ae6e248f219a5bb2e63733c762e9561c072d037e
 ```
 
 `hdl/`은 별도 Git 저장소이므로 여기에서 수정한 내용은 프로젝트 루트에서 커밋되지 않습니다.
-팀이 작성한 보드 파일은 `plutosky7020/`에서 관리하고, ADI 원본을 수정할 때는 별도 저장소에서 변경을 기록합니다.
+팀이 작성한 보드 파일은 `sdr7020/`에서 관리하고, ADI 원본을 수정할 때는 별도 저장소에서 변경을 기록합니다.
 
 Windows용 `make.exe`는 `sw/tools/bin/`에 둡니다.
 Git Bash에서 빌드할 셸의 PATH를 설정합니다.
@@ -77,13 +77,13 @@ Vitis 플랫폼은 `vitis/system_top.xsa`, `system_top/platform.spr`, `system_to
 
 | 이전 위치 | 현재 위치 |
 | --- | --- |
-| `hw/plutosky7020/` | `vivado_project/plutosky7020/` |
+| `hw/sdr7020/` | `vivado_project/sdr7020/` |
 | `SDR/hdl/` | `vivado_project/hdl/` |
 | `SDR/bin/` | `sw/tools/bin/` |
-| `SDR/manual/ad_iobuf.v` | `vivado_project/plutosky7020/ad_iobuf.v`에 복사 |
+| `SDR/manual/ad_iobuf.v` | `vivado_project/sdr7020/ad_iobuf.v`에 복사 |
 | 안쪽 `SDR`의 나머지 파일과 Git 기록 | `tmp/structure-migration-20261014/SDR/` |
 
-겹치는 manual의 Tcl, RTL, XDC 네 파일은 기존 `hw/plutosky7020/` 파일과 내용이 같았습니다.
+겹치는 manual의 Tcl, RTL, XDC 네 파일은 기존 `hw/sdr7020/` 파일과 내용이 같았습니다.
 manual 원본과 시뮬레이션 결과는 백업에 보존했습니다.
 이동한 파일은 이동 직후 SHA-256으로 내용이 같은지 확인했습니다.
 문서와 경로 변경 전 파일도 `tmp/structure-migration-20261014/original-files/`에 보관했습니다.

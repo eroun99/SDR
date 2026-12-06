@@ -2,16 +2,16 @@
 #   가이드 8장의 GUI 단계와 1:1 로 같은 순서/이름으로 작성했다.
 #   GUI 로 직접 만든 뒤 막히거나 결과를 비교하고 싶을 때만 사용한다.
 #   사용법 : Vivado Tcl Console 에서 프로젝트를 연 상태로
-#            source C:/02_projects/12_SDR/vivado_project/plutosky7020/system_top.tcl
+#            source C:/02_projects/12_SDR/vivado_project/sdr7020/system_top.tcl
 #   (STEP 0 의 프로젝트 생성 부분은 이미 프로젝트가 있으면 건너뛴다)
 
-set PLUTOSKY_DIR [file dirname [file normalize [info script]]]
-set HDL         [file normalize [file join $PLUTOSKY_DIR .. hdl]]
-set PRESET      [file join $PLUTOSKY_DIR plutosky_ps7_preset.tcl]
+set SDR_DIR [file dirname [file normalize [info script]]]
+set HDL     [file normalize [file join $SDR_DIR .. hdl]]
+set PRESET  [file join $SDR_DIR sdr_ps7_preset.tcl]
 
 # ---------------------------------------------------------------- STEP 0 : 프로젝트 / IP 저장소
 if {[catch {current_project}]} {
-  create_project plutosky7020 [file join $PLUTOSKY_DIR build plutosky7020] -part xc7z020clg400-2 -force
+  create_project sdr7020 [file join $SDR_DIR build sdr7020] -part xc7z020clg400-2 -force
 }
 set_property ip_repo_paths $HDL/library [current_project]
 update_ip_catalog

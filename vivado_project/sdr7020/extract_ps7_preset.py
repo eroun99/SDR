@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """벤더 XSA의 sys_ps7 설정 중 보드 고유 항목(DDR/MIO/PS 주변장치)만 Tcl preset으로 추출
-usage: python3 extract_ps7_preset.py <vendor.xsa> plutosky_ps7_preset.tcl
+usage: python3 extract_ps7_preset.py <vendor.xsa> sdr_ps7_preset.tcl
 """
 import html
 import re

@@ -31,7 +31,7 @@
 #include "lwip/tcp.h"
 
 #define BLOCK_BYTES RX_STREAM_BLOCK_BYTES
-#define RING_COUNT PLUTOSKY_STREAM_RING_BLOCKS
+#define RING_COUNT SDR_STREAM_RING_BLOCKS
 #define RING_BYTES ((uint64_t)RING_COUNT * BLOCK_BYTES)
 #define DMA_DEPTH 3U /* Four hardware IDs; leave one ID out of flight. */
 #define WARMUP_BLOCKS 2U /* Stale FIFO data after a DMA stop, see rx_stream.c. */

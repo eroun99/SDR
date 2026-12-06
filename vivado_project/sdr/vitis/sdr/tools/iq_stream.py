@@ -509,7 +509,7 @@ class ProcessReceiver:
         self.process = context.Process(target=_receiver_process,
             args=(host, port, control_port, fps, lo, seconds, self.frames,
                   self._status, self._stop, self._lo_request, self._final_reports, self._rx_request, fs, bw, channels),
-            name='PlutoSky-IQ-receiver', daemon=True)
+            name='SDR-IQ-receiver', daemon=True)
 
     @property
     def ident(self):

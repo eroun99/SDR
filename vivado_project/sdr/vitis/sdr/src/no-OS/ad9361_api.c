@@ -570,7 +570,7 @@ int32_t ad9361_init (struct ad9361_rf_phy **ad9361_phy,
 	/* platform specific wrapper to call ad9361_post_setup() */
 	ret = ad9361_post_setup(phy);
 	if (ret < 0) {
-#if PLUTOSKY_TUNE_DIAGNOSTICS
+#if SDR_TUNE_DIAGNOSTICS
 		printf("AD9361_POST_SETUP_FAIL status=%d\r\n", (int)ret);
 #endif
 		goto out_clk;
