@@ -1,0 +1,26 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "0b114376-8708-41a9-bc35-fbd1d81fd93e")
+	(paper "A3")
+	(title_block
+		(title "Zynq_PL")
+		(date "2026-12-06")
+		(rev "0.1")
+		(company "SDR Team")
+		(comment 1 "Ref: docs/references/board/schematic_SDR.pdf p.7")
+		(comment 2 "Spec: docs/hw-design-spec.md")
+	)
+	(lib_symbols)
+	(text "Zynq_PL  (참고 보드 회로도 p.7)\n\n- Bank 34: AD9361 LVDS 16쌍 + 제어 13핀 (system_constr.xdc)\n- Bank 35: AD9361 CTRL 8핀 + 여유 I/O\n- 넷 이름은 XDC 포트 이름 사용 (docs/hw-design-spec.md 6절)\n\n상태: 뼈대. 결정 항목 HD-xx는 docs/hw-design-spec.md 참고"
+		(exclude_from_sim no)
+		(at 20.32 20.32 0)
+		(effects
+			(font (face "Malgun Gothic") (size 1.27 1.27))
+			(justify left top)
+		)
+		(uuid "686d7734-f388-413b-be14-6951d9196500")
+	)
+	(embedded_fonts no)
+)

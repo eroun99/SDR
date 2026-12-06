@@ -1,0 +1,26 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "9bfe97dd-2b63-42e5-8c03-5a82b23b2c39")
+	(paper "A4")
+	(title_block
+		(title "USB_JTAG_UART")
+		(date "2026-12-06")
+		(rev "0.1")
+		(company "SDR Team")
+		(comment 1 "Ref: docs/references/board/schematic_SDR.pdf p.10")
+		(comment 2 "Spec: docs/hw-design-spec.md")
+	)
+	(lib_symbols)
+	(text "USB_JTAG_UART  (참고 보드 회로도 p.10)\n\n- FT2232H: 채널 A JTAG, 채널 B UART\n- 12 MHz 크리스털, 설정 EEPROM, USB-C\n\n상태: 뼈대. 결정 항목 HD-xx는 docs/hw-design-spec.md 참고"
+		(exclude_from_sim no)
+		(at 20.32 20.32 0)
+		(effects
+			(font (face "Malgun Gothic") (size 1.27 1.27))
+			(justify left top)
+		)
+		(uuid "7913514a-8406-4296-ba8e-76a520b2ed38")
+	)
+	(embedded_fonts no)
+)

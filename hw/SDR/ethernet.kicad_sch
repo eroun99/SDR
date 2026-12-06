@@ -1,0 +1,26 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "8bc75011-125d-4e30-b5b5-42aa2fff5b6b")
+	(paper "A4")
+	(title_block
+		(title "Ethernet")
+		(date "2026-12-06")
+		(rev "0.1")
+		(company "SDR Team")
+		(comment 1 "Ref: docs/references/board/schematic_SDR.pdf p.6")
+		(comment 2 "Spec: docs/hw-design-spec.md")
+	)
+	(lib_symbols)
+	(text "Ethernet  (참고 보드 회로도 p.6)\n\n- 1 GbE PHY (참고: RTL8211E), RGMII to MIO 501\n- 25 MHz 크리스털, 자기 결합 RJ45\n\n상태: 뼈대. 결정 항목 HD-xx는 docs/hw-design-spec.md 참고"
+		(exclude_from_sim no)
+		(at 20.32 20.32 0)
+		(effects
+			(font (face "Malgun Gothic") (size 1.27 1.27))
+			(justify left top)
+		)
+		(uuid "cccd86c5-0b15-480a-81cb-1cd5f73671f8")
+	)
+	(embedded_fonts no)
+)

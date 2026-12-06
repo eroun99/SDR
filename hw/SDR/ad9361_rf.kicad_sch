@@ -1,0 +1,26 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "86f1a53a-758d-409e-b84f-6fccd95dac55")
+	(paper "A3")
+	(title_block
+		(title "AD9361_RF")
+		(date "2026-12-06")
+		(rev "0.1")
+		(company "SDR Team")
+		(comment 1 "Ref: docs/references/board/schematic_SDR.pdf p.15")
+		(comment 2 "Spec: docs/hw-design-spec.md")
+	)
+	(lib_symbols)
+	(text "AD9361_RF  (참고 보드 회로도 p.15)\n\n- RX1A / RX2A 입력 발룬 (참고: TC1-1-13M+) + 매칭\n- TX1A / TX2A 출력 (HD-02 결정)\n- SMA 커넥터, LNA / 필터 / PA (HD-03 결정)\n\n상태: 뼈대. 결정 항목 HD-xx는 docs/hw-design-spec.md 참고"
+		(exclude_from_sim no)
+		(at 20.32 20.32 0)
+		(effects
+			(font (face "Malgun Gothic") (size 1.27 1.27))
+			(justify left top)
+		)
+		(uuid "ba9fff95-dd91-4517-bdce-c27cacd49c13")
+	)
+	(embedded_fonts no)
+)

@@ -2,9 +2,691 @@
 	(version 20260306)
 	(generator "eeschema")
 	(generator_version "10.0")
-	(uuid 73d72a7d-08bc-4ff5-821c-3ffbc470eb0c)
-	(paper "A4")
+	(uuid "73d72a7d-08bc-4ff5-821c-3ffbc470eb0c")
+	(paper "A3")
+	(title_block
+		(title "SDR Board (Zynq-7020 + AD9361)")
+		(date "2026-12-06")
+		(rev "0.1")
+		(company "SDR Team")
+		(comment 1 "Block diagram - hierarchical sheet skeleton")
+	)
 	(lib_symbols)
+	(text "SDR 보드 블록 구성 (Zynq-7020 + AD9361)\n설계 사양과 결정 항목: docs/hw-design-spec.md\n참고 회로도: docs/references/board/schematic_SDR.pdf"
+		(exclude_from_sim no)
+		(at 25.4 20.32 0)
+		(effects
+			(font (face "Malgun Gothic") (size 1.5 1.5))
+			(justify left top)
+		)
+		(uuid "c756c624-461d-4fc5-ad13-9a8385165d1f")
+	)
+	(text "AD9361"
+		(exclude_from_sim no)
+		(at 330.2 43.18 0)
+		(effects
+			(font (face "Malgun Gothic") (size 2.0 2.0) (thickness 0.254) (bold yes))
+			(justify left top)
+		)
+		(uuid "929cfcdc-a290-4982-abdc-4fa7c158fabd")
+	)
+	(text "메모리 / 주변장치"
+		(exclude_from_sim no)
+		(at 228.6 43.18 0)
+		(effects
+			(font (face "Malgun Gothic") (size 2.0 2.0) (thickness 0.254) (bold yes))
+			(justify left top)
+		)
+		(uuid "78b04559-fc18-44ea-9ee6-0bcd68e9fa6c")
+	)
+	(text "Zynq"
+		(exclude_from_sim no)
+		(at 127.0 43.18 0)
+		(effects
+			(font (face "Malgun Gothic") (size 2.0 2.0) (thickness 0.254) (bold yes))
+			(justify left top)
+		)
+		(uuid "4e55528f-9d87-4eaa-b162-03a31bc7908e")
+	)
+	(text "전원"
+		(exclude_from_sim no)
+		(at 25.4 43.18 0)
+		(effects
+			(font (face "Malgun Gothic") (size 2.0 2.0) (thickness 0.254) (bold yes))
+			(justify left top)
+		)
+		(uuid "0548c84b-c70d-4c15-9d20-baa1c2981495")
+	)
+	(sheet
+		(at 25.4 55.88)
+		(size 63.5 12.7)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "6327d92e-a010-486a-81ff-314255bb2633")
+		(property "Sheetname" "Power_Input"
+			(at 25.4 55.1684 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "power_input.kicad_sch"
+			(at 25.4 69.1646 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "SDR"
+				(path "/73d72a7d-08bc-4ff5-821c-3ffbc470eb0c"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 25.4 81.28)
+		(size 63.5 12.7)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "42911d95-6638-4524-a272-5bdb9252d321")
+		(property "Sheetname" "Power_Zynq"
+			(at 25.4 80.5684 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "power_zynq.kicad_sch"
+			(at 25.4 94.5646 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "SDR"
+				(path "/73d72a7d-08bc-4ff5-821c-3ffbc470eb0c"
+					(page "3")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 25.4 106.68)
+		(size 63.5 12.7)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "919b41da-ff46-4005-b58f-ddbe00ba3867")
+		(property "Sheetname" "Clocks"
+			(at 25.4 105.9684 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "clocks.kicad_sch"
+			(at 25.4 119.9646 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "SDR"
+				(path "/73d72a7d-08bc-4ff5-821c-3ffbc470eb0c"
+					(page "4")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 127.0 55.88)
+		(size 63.5 12.7)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "f5b3045e-b05b-4d7e-9252-b9b50d0051a4")
+		(property "Sheetname" "Zynq_Power"
+			(at 127.0 55.1684 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "zynq_power.kicad_sch"
+			(at 127.0 69.1646 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "SDR"
+				(path "/73d72a7d-08bc-4ff5-821c-3ffbc470eb0c"
+					(page "5")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 127.0 81.28)
+		(size 63.5 12.7)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "4425385b-0d2f-4bec-94a3-32fb9dfd45d5")
+		(property "Sheetname" "Zynq_Config"
+			(at 127.0 80.5684 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "zynq_config.kicad_sch"
+			(at 127.0 94.5646 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "SDR"
+				(path "/73d72a7d-08bc-4ff5-821c-3ffbc470eb0c"
+					(page "6")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 127.0 106.68)
+		(size 63.5 12.7)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "965af30a-2bce-4801-9bc3-a6dcb55aa2f2")
+		(property "Sheetname" "Zynq_PS_MIO"
+			(at 127.0 105.9684 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "zynq_ps_mio.kicad_sch"
+			(at 127.0 119.9646 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "SDR"
+				(path "/73d72a7d-08bc-4ff5-821c-3ffbc470eb0c"
+					(page "7")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 127.0 132.08)
+		(size 63.5 12.7)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "8ce852d7-5929-46a6-8d37-9f608f203654")
+		(property "Sheetname" "Zynq_PL"
+			(at 127.0 131.3684 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "zynq_pl.kicad_sch"
+			(at 127.0 145.3646 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "SDR"
+				(path "/73d72a7d-08bc-4ff5-821c-3ffbc470eb0c"
+					(page "8")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 228.6 55.88)
+		(size 63.5 12.7)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "8b6e0729-b2ab-4622-9109-c4455860e037")
+		(property "Sheetname" "DDR3"
+			(at 228.6 55.1684 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "ddr3.kicad_sch"
+			(at 228.6 69.1646 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "SDR"
+				(path "/73d72a7d-08bc-4ff5-821c-3ffbc470eb0c"
+					(page "9")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 228.6 81.28)
+		(size 63.5 12.7)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "9890c6c7-5aa9-40b6-9930-58be0bfb54ab")
+		(property "Sheetname" "Ethernet"
+			(at 228.6 80.5684 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "ethernet.kicad_sch"
+			(at 228.6 94.5646 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "SDR"
+				(path "/73d72a7d-08bc-4ff5-821c-3ffbc470eb0c"
+					(page "10")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 228.6 106.68)
+		(size 63.5 12.7)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "cfe0d749-fbf3-411f-82b3-e3d85a133d42")
+		(property "Sheetname" "SD_Card"
+			(at 228.6 105.9684 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "sd_card.kicad_sch"
+			(at 228.6 119.9646 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "SDR"
+				(path "/73d72a7d-08bc-4ff5-821c-3ffbc470eb0c"
+					(page "11")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 228.6 132.08)
+		(size 63.5 12.7)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "b2b89286-07d9-4169-bb68-5b7e2522b9ba")
+		(property "Sheetname" "USB_JTAG_UART"
+			(at 228.6 131.3684 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "usb_jtag_uart.kicad_sch"
+			(at 228.6 145.3646 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "SDR"
+				(path "/73d72a7d-08bc-4ff5-821c-3ffbc470eb0c"
+					(page "12")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 228.6 157.48)
+		(size 63.5 12.7)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "e5da3b70-fc71-4eb0-b710-3ee4a2621c68")
+		(property "Sheetname" "USB_OTG"
+			(at 228.6 156.7684 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "usb_otg.kicad_sch"
+			(at 228.6 170.7646 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "SDR"
+				(path "/73d72a7d-08bc-4ff5-821c-3ffbc470eb0c"
+					(page "13")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 330.2 55.88)
+		(size 63.5 12.7)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "21e63f9e-9142-44eb-90db-2a71f14e0b90")
+		(property "Sheetname" "AD9361_Power"
+			(at 330.2 55.1684 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "ad9361_power.kicad_sch"
+			(at 330.2 69.1646 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "SDR"
+				(path "/73d72a7d-08bc-4ff5-821c-3ffbc470eb0c"
+					(page "14")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 330.2 81.28)
+		(size 63.5 12.7)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "1e5adb5f-d301-4c68-b594-9bfb622d4abc")
+		(property "Sheetname" "AD9361_Digital"
+			(at 330.2 80.5684 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "ad9361_digital.kicad_sch"
+			(at 330.2 94.5646 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "SDR"
+				(path "/73d72a7d-08bc-4ff5-821c-3ffbc470eb0c"
+					(page "15")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 330.2 106.68)
+		(size 63.5 12.7)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "1fbbcca4-b710-46a6-9513-a0cb1ee8225b")
+		(property "Sheetname" "AD9361_RF"
+			(at 330.2 105.9684 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "ad9361_rf.kicad_sch"
+			(at 330.2 119.9646 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "SDR"
+				(path "/73d72a7d-08bc-4ff5-821c-3ffbc470eb0c"
+					(page "16")
+				)
+			)
+		)
+	)
 	(sheet_instances
 		(path "/"
 			(page "1")

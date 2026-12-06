@@ -1,0 +1,26 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "074f1c5c-4278-40f2-86b0-35d343a46a54")
+	(paper "A3")
+	(title_block
+		(title "DDR3")
+		(date "2026-12-06")
+		(rev "0.1")
+		(company "SDR Team")
+		(comment 1 "Ref: docs/references/board/schematic_SDR.pdf p.5")
+		(comment 2 "Spec: docs/hw-design-spec.md")
+	)
+	(lib_symbols)
+	(text "DDR3  (참고 보드 회로도 p.5)\n\n- DDR3L x16 2개 = 32 bit (용량 HD-07 결정)\n- PS DDR 포트 502, ZQ/VREF/VTT, 종단\n- 길이 맞춤 그룹 정의는 PCB 단계에서\n\n상태: 뼈대. 결정 항목 HD-xx는 docs/hw-design-spec.md 참고"
+		(exclude_from_sim no)
+		(at 20.32 20.32 0)
+		(effects
+			(font (face "Malgun Gothic") (size 1.27 1.27))
+			(justify left top)
+		)
+		(uuid "bebd1135-4dbf-45a0-b055-f22b144a230e")
+	)
+	(embedded_fonts no)
+)

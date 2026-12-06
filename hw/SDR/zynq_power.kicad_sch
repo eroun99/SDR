@@ -1,0 +1,26 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "d2bbcf0b-ee2a-41f5-8104-3bcda47b26ce")
+	(paper "A3")
+	(title_block
+		(title "Zynq_Power")
+		(date "2026-12-06")
+		(rev "0.1")
+		(company "SDR Team")
+		(comment 1 "Ref: docs/references/board/schematic_SDR.pdf p.3")
+		(comment 2 "Spec: docs/hw-design-spec.md")
+	)
+	(lib_symbols)
+	(text "Zynq_Power  (참고 보드 회로도 p.3)\n\n- XC7Z020-1CLG400 전원·GND 핀 유닛\n- 레일별 디커플링 (UG933 표 기준)\n- VCCO_34 / VCCO_35 / VCCO_13 연결 (HD-06)\n\n상태: 뼈대. 결정 항목 HD-xx는 docs/hw-design-spec.md 참고"
+		(exclude_from_sim no)
+		(at 20.32 20.32 0)
+		(effects
+			(font (face "Malgun Gothic") (size 1.27 1.27))
+			(justify left top)
+		)
+		(uuid "efe893d5-c188-4c23-ae60-c148d113c334")
+	)
+	(embedded_fonts no)
+)
